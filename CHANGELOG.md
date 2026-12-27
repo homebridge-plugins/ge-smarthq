@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file. This project uses [Semantic Versioning](https://semver.org/).
 
-## v1.2.4 (Pending Release)
+## v1.2.4 (2026-12-27)
 
 ### Changed
 
