@@ -1,7 +1,7 @@
 {
   "name": "ge-smarthq",
   "type": "module",
-  "version": "1.2.4",
+  "version": "1.2.5",
   "description": "GE SmartHQ appliances module",
   "publishConfig": {
     "access": "public"
