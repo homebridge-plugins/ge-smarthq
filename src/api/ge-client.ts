@@ -243,7 +243,8 @@ export class SmartHQClient extends EventEmitter {
       this.saveToken(response.data)
     } catch (error) {
       console.error(chalk.blue(`[${new Date().toLocaleString('en-US')}] [SmarthqClient] Error caught in getAccessToken:`, error))
-      throw await this.handleApiError('Failed to get access token', error)
+      // This call is the refresh itself, so refreshing again would never end
+      throw await this.handleApiError('Failed to get access token', error, false)
     }
   }
 
@@ -1144,15 +1145,17 @@ export class SmartHQClient extends EventEmitter {
   /**
    * Handle API errors with consistent formatting
    */
-  public async handleApiError(message: string, error: any): Promise<Error> {
+  public async handleApiError(message: string, error: any, refreshOn401 = true): Promise<Error> {
     let errorMsg = message
 
     if (error.response?.status === 401) {
       errorMsg += ' - Unauthorized (invalid access token)'
-      await this.refreshAccessToken().catch((refreshError) => {
-        this.debug(`Token refresh failed: ${refreshError}`)
-        this.emit('error', new Error(`Token refresh failed: ${refreshError}`))
-      })
+      if (refreshOn401) {
+        await this.refreshAccessToken().catch((refreshError) => {
+          this.debug(`Token refresh failed: ${refreshError}`)
+          this.emit('error', new Error(`Token refresh failed: ${refreshError}`))
+        })
+      }
     } else if (error.response?.status === 400) {
       errorMsg += ' - Bad Request (missing or invalid parameters)'
     } else if (error.response?.status === 403) {

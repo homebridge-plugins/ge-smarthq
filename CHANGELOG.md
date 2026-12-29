@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file. This projec
 ### Changed
 
 - fix: try a call only once more after a 401 answer, also for service details and the websocket
+- fix: do not refresh the login again and again when the refresh itself is refused
 
 ## v1.2.4 (2026-12-27)
 

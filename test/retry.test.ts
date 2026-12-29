@@ -110,4 +110,15 @@ describe('a 401 that refreshing cannot fix', () => {
 
     expect(get).toHaveBeenCalledTimes(2)
   })
+
+  it('does not refresh again when the refresh itself is refused', async () => {
+    vi.mocked((client as any).refreshAccessToken).mockRestore()
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    vi.spyOn(client, 'saveToken').mockImplementation(() => {}) // never write a token file
+    const post = vi.spyOn(client.httpClient, 'post').mockImplementation(failFor(20))
+
+    await expect(client.refreshAccessToken()).rejects.toThrow('Failed to get access token - Unauthorized')
+
+    expect(post).toHaveBeenCalledTimes(1)
+  })
 })
