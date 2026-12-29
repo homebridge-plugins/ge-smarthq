@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file. This projec
 - fix: try a call only once more after a 401 answer, also for service details and the websocket
 - fix: do not refresh the login again and again when the refresh itself is refused
 - fix: throw the real error when a call fails, and not a promise of it
+- chore(deps): dependency updates
 
 ## v1.2.4 (2026-12-27)
 
