@@ -121,4 +121,30 @@ describe('a 401 that refreshing cannot fix', () => {
 
     expect(post).toHaveBeenCalledTimes(1)
   })
+
+  it.each([
+    [
+      'getDevices',
+      (c: SmartHQClient) => c.getDevices(),
+    ],
+    [
+      'getServiceDetails',
+      (c: SmartHQClient) => c.getServiceDetails('d', 's'),
+    ],
+    [
+      'getDeviceCount',
+      (c: SmartHQClient) => c.getDeviceCount(),
+    ],
+  ])('gives the real error of %s, and not a promise of it', async (_name, call) => {
+    vi.spyOn(client.httpClient, 'get').mockRejectedValue(
+      Object.assign(new Error('boom'), {
+        response: { status: 404 },
+      }),
+    )
+
+    const error = await call(client).catch(error => ({ error }))
+
+    expect((error as any).error).toBeInstanceOf(Error)
+    expect((error as any).error.message).toContain('Not found')
+  })
 })

@@ -364,7 +364,7 @@ export class SmartHQClient extends EventEmitter {
         await this.refreshAccessToken()
         return await this.getDevices(false)
       } else {
-        throw this.handleApiError('Failed to get devices', error)
+        throw await this.handleApiError('Failed to get devices', error)
       }
     }
   }
@@ -383,7 +383,7 @@ export class SmartHQClient extends EventEmitter {
         await this.refreshAccessToken()
         return await this.getDevice(deviceId, false)
       } else {
-        throw this.handleApiError(`Failed to get device ${deviceId}`, error)
+        throw await this.handleApiError(`Failed to get device ${deviceId}`, error)
       }
     }
   }
@@ -396,7 +396,7 @@ export class SmartHQClient extends EventEmitter {
       const response = await this.httpClient.get<DeviceCountResponse>('/v2/device/count', { params, headers: await this.httpHeaders() })
       return response.data
     } catch (error) {
-      throw this.handleApiError('Failed to get device count', error)
+      throw await this.handleApiError('Failed to get device count', error)
     }
   }
 
@@ -416,7 +416,7 @@ export class SmartHQClient extends EventEmitter {
         await this.refreshAccessToken()
         return await this.getServiceDetails(deviceId, serviceId, false)
       } else {
-        throw this.handleApiError(
+        throw await this.handleApiError(
           `Failed to get service details for ${deviceId}/${serviceId}`,
           error,
         )
@@ -439,7 +439,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError(
+      throw await this.handleApiError(
         `Failed to get service history for ${deviceId}/${serviceId}`,
         error,
       )
@@ -457,7 +457,7 @@ export class SmartHQClient extends EventEmitter {
     try {
       await this.httpClient.post(`/v2/device/${deviceId}/service/${serviceId}`, command, { headers: await this.httpHeaders() })
     } catch (error) {
-      throw this.handleApiError(
+      throw await this.handleApiError(
         `Failed to update service ${serviceId} on device ${deviceId}`,
         error,
       )
@@ -479,7 +479,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError('Failed to send command', error)
+      throw await this.handleApiError('Failed to send command', error)
     }
   }
 
@@ -496,7 +496,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError('Failed to send commands', error)
+      throw await this.handleApiError('Failed to send commands', error)
     }
   }
 
@@ -511,7 +511,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError(`Failed to get alerts for device ${deviceId}`, error)
+      throw await this.handleApiError(`Failed to get alerts for device ${deviceId}`, error)
     }
   }
 
@@ -529,7 +529,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError(`Failed to get presence for device ${deviceId}`, error)
+      throw await this.handleApiError(`Failed to get presence for device ${deviceId}`, error)
     }
   }
 
@@ -548,7 +548,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError(`Failed to get history for device ${deviceId}`, error)
+      throw await this.handleApiError(`Failed to get history for device ${deviceId}`, error)
     }
   }
 
@@ -567,7 +567,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError(`Failed to get calculated history for device ${deviceId}`, error)
+      throw await this.handleApiError(`Failed to get calculated history for device ${deviceId}`, error)
     }
   }
 
@@ -582,7 +582,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError('Failed to get recent alerts', error)
+      throw await this.handleApiError('Failed to get recent alerts', error)
     }
   }
 
@@ -600,7 +600,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError(`Failed to get alert report for ${alertType}`, error)
+      throw await this.handleApiError(`Failed to get alert report for ${alertType}`, error)
     }
   }
 
@@ -615,7 +615,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError('Failed to get alert count', error)
+      throw await this.handleApiError('Failed to get alert count', error)
     }
   }
 
@@ -632,7 +632,7 @@ export class SmartHQClient extends EventEmitter {
         { headers: await this.httpHeaders() },
       )
     } catch (error) {
-      throw this.handleApiError(`Failed to delete alert for device ${deviceId}`, error)
+      throw await this.handleApiError(`Failed to delete alert for device ${deviceId}`, error)
     }
   }
 
@@ -651,7 +651,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError('Failed to get favorites', error)
+      throw await this.handleApiError('Failed to get favorites', error)
     }
   }
 
@@ -667,7 +667,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError('Failed to save favorite', error)
+      throw await this.handleApiError('Failed to save favorite', error)
     }
   }
 
@@ -686,7 +686,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError(`Failed to update favorite ${favoriteId}`, error)
+      throw await this.handleApiError(`Failed to update favorite ${favoriteId}`, error)
     }
   }
 
@@ -704,7 +704,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError('Failed to update favorite order', error)
+      throw await this.handleApiError('Failed to update favorite order', error)
     }
   }
 
@@ -715,7 +715,7 @@ export class SmartHQClient extends EventEmitter {
     try {
       await this.httpClient.delete(`/v2/favorite/${favoriteId}`, { headers: await this.httpHeaders() })
     } catch (error) {
-      throw this.handleApiError(`Failed to delete favorite ${favoriteId}`, error)
+      throw await this.handleApiError(`Failed to delete favorite ${favoriteId}`, error)
     }
   }
 
@@ -734,7 +734,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError('Failed to get gateways', error)
+      throw await this.handleApiError('Failed to get gateways', error)
     }
   }
 
@@ -750,7 +750,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError('Failed to add gateway', error)
+      throw await this.handleApiError('Failed to add gateway', error)
     }
   }
 
@@ -764,7 +764,7 @@ export class SmartHQClient extends EventEmitter {
         : {}
       await this.httpClient.delete(`/v2/gateway/${gatewayId}`, { params, headers: await this.httpHeaders() })
     } catch (error) {
-      throw this.handleApiError(`Failed to remove gateway ${gatewayId}`, error)
+      throw await this.handleApiError(`Failed to remove gateway ${gatewayId}`, error)
     }
   }
 
@@ -779,7 +779,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError(`Failed to get tags for gateway ${gatewayId}`, error)
+      throw await this.handleApiError(`Failed to get tags for gateway ${gatewayId}`, error)
     }
   }
 
@@ -798,7 +798,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError(`Failed to set tags for gateway ${gatewayId}`, error)
+      throw await this.handleApiError(`Failed to set tags for gateway ${gatewayId}`, error)
     }
   }
 
@@ -812,7 +812,7 @@ export class SmartHQClient extends EventEmitter {
         headers: await this.httpHeaders(),
       })
     } catch (error) {
-      throw this.handleApiError(`Failed to delete tags for gateway ${gatewayId}`, error)
+      throw await this.handleApiError(`Failed to delete tags for gateway ${gatewayId}`, error)
     }
   }
 
@@ -831,7 +831,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError(`Failed to get settings for device ${deviceId}`, error)
+      throw await this.handleApiError(`Failed to get settings for device ${deviceId}`, error)
     }
   }
 
@@ -846,7 +846,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError(
+      throw await this.handleApiError(
         `Failed to get setting ${ruleId} for device ${deviceId}`,
         error,
       )
@@ -873,7 +873,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError(`Failed to set tag on device ${deviceId}`, error)
+      throw await this.handleApiError(`Failed to set tag on device ${deviceId}`, error)
     }
   }
 
@@ -892,7 +892,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError(`Failed to get values for tag ${tagName}`, error)
+      throw await this.handleApiError(`Failed to get values for tag ${tagName}`, error)
     }
   }
 
@@ -911,7 +911,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError(`Failed to get download URL for file ${fileId}`, error)
+      throw await this.handleApiError(`Failed to get download URL for file ${fileId}`, error)
     }
   }
 
@@ -930,7 +930,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return res.data
     } catch (error) {
-      throw this.handleApiError('Failed to get schemas', error)
+      throw await this.handleApiError('Failed to get schemas', error)
     }
   }
 
@@ -945,7 +945,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError(`Failed to get schema ${schemaName}`, error)
+      throw await this.handleApiError(`Failed to get schema ${schemaName}`, error)
     }
   }
 
@@ -964,7 +964,7 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error) {
-      throw this.handleApiError(`Failed to validate against schema ${schemaName}`, error)
+      throw await this.handleApiError(`Failed to validate against schema ${schemaName}`, error)
     }
   }
 
@@ -1138,7 +1138,7 @@ export class SmartHQClient extends EventEmitter {
           return await this.getWebSocketEndpoint(false)
         }
       }
-      throw this.handleApiError('Failed to get WebSocket endpoint', error)
+      throw await this.handleApiError('Failed to get WebSocket endpoint', error)
     }
   }
 
