@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. This project uses [Semantic Versioning](https://semver.org/).
 
+## v1.2.5 (Pending Release)
+
+### Changed
+
+- fix: try a call only once more after a 401 answer, also for service details and the websocket
+
 ## v1.2.4 (2026-12-27)
 
 ### Changed

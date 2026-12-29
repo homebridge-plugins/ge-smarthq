@@ -402,7 +402,7 @@ export class SmartHQClient extends EventEmitter {
   /**
    * Get service details for a device
    */
-  async getServiceDetails(deviceId: string, serviceId: string): Promise<ServiceDetailsResponse> {
+  async getServiceDetails(deviceId: string, serviceId: string, retryOn401 = true): Promise<ServiceDetailsResponse> {
     try {
       const response = await this.httpClient.get<ServiceDetailsResponse>(
         `/v2/device/${deviceId}/service/${serviceId}`,
@@ -410,9 +410,10 @@ export class SmartHQClient extends EventEmitter {
       )
       return response.data
     } catch (error: any) {
-      if (error.response?.status === 401) {
+      // Retry once only - see the note in getDevices().
+      if (error.response?.status === 401 && retryOn401) {
         await this.refreshAccessToken()
-        return await this.getServiceDetails(deviceId, serviceId)
+        return await this.getServiceDetails(deviceId, serviceId, false)
       } else {
         throw this.handleApiError(
           `Failed to get service details for ${deviceId}/${serviceId}`,
@@ -1123,16 +1124,17 @@ export class SmartHQClient extends EventEmitter {
   /**
    * Get the WebSocket endpoint URL
    */
-  private async getWebSocketEndpoint(): Promise<WebsocketEndpoint> {
+  private async getWebSocketEndpoint(retryOn401 = true): Promise<WebsocketEndpoint> {
     try {
       const response = await this.httpClient.get<WebsocketEndpoint>('/v2/websocket', { headers: await this.httpHeaders() },
       )
       return response.data
     } catch (error) {
       if (axios.isAxiosError(error)) {
-        if (error.response?.status === 401) {
+        // Retry once only - see the note in getDevices().
+        if (error.response?.status === 401 && retryOn401) {
           await this.refreshAccessToken()
-          return await this.getWebSocketEndpoint()
+          return await this.getWebSocketEndpoint(false)
         }
       }
       throw this.handleApiError('Failed to get WebSocket endpoint', error)

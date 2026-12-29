@@ -23,6 +23,16 @@ describe('a 401 that refreshing cannot fix', () => {
     response: { status: 401 },
   })
 
+  const axiosUnauthorized = () => Object.assign(unauthorized(), { isAxiosError: true })
+
+  /** Refuses so many times and then answers, so that a loop ends the test and not the memory */
+  const failFor = (times: number) => async () => {
+    if (times-- > 0) {
+      throw axiosUnauthorized()
+    }
+    return { data: {} } as any
+  }
+
   beforeEach(() => {
     client = new SmartHQClient({
       clientId: 'test-client-id',
@@ -83,5 +93,21 @@ describe('a 401 that refreshing cannot fix', () => {
     await expect(client.getDevices()).rejects.toBeDefined()
     expect(get).toHaveBeenCalledTimes(1)
     expect((client as any).refreshAccessToken).not.toHaveBeenCalled()
+  })
+
+  it('gives up on getServiceDetails after a single retry', async () => {
+    const get = vi.spyOn(client.httpClient, 'get').mockImplementation(failFor(20))
+
+    await expect(client.getServiceDetails('some-device-id', 'some-service-id')).rejects.toBeDefined()
+
+    expect(get).toHaveBeenCalledTimes(2)
+  })
+
+  it('gives up on the websocket endpoint after a single retry', async () => {
+    const get = vi.spyOn(client.httpClient, 'get').mockImplementation(failFor(20))
+
+    await expect((client as any).getWebSocketEndpoint()).rejects.toBeDefined()
+
+    expect(get).toHaveBeenCalledTimes(2)
   })
 })
