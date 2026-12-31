@@ -11,6 +11,7 @@ All notable changes to this project will be documented in this file. This projec
 - ci: check that the changelog lists each commit, like in the plugins
 - chore(deps): update the antfu eslint config to v11
 - chore: use the same scripts and tools as the plugins
+- chore(github): remove the old release files, which nothing uses
 
 ## v1.2.5 (2026-12-29)
 
