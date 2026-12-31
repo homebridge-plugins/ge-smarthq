@@ -7,7 +7,6 @@ tsconfig.json
 .gitignore
 .github/
 .env.example
-nodemon.json
 
 # Tests
 test/
