@@ -7,6 +7,7 @@ All notable changes to this project will be documented in this file. This projec
 ### Changed
 
 - docs: add a logo to the readme
+- chore(github): let Dependabot check for updates once a month, with small updates together
 
 ## v1.2.5 (2026-12-29)
 
