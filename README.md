@@ -1,3 +1,7 @@
+<p align="center">
+   <a href="https://github.com/homebridge-plugins/ge-smarthq"><img alt="ge-smarthq" src="https://raw.githubusercontent.com/homebridge-plugins/ge-smarthq/latest/branding/GE-SmartHQ.png" width="600px"></a>
+</p>
+
 # GE SmartHQ API Client
 
 A TypeScript library for interacting with the **GE SmartHQ Digital Twin API v2**. Supports device discovery, real-time monitoring via WebSocket, command execution, and alert/presence tracking.

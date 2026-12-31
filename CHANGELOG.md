@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. This project uses [Semantic Versioning](https://semver.org/).
 
+## v1.2.6 (Pending Release)
+
+### Changed
+
+- docs: add a logo to the readme
+
 ## v1.2.5 (2026-12-29)
 
 ### Changed
