@@ -562,18 +562,18 @@ export interface SchemaPolicyValidationResponse {
 // Client Events (EventEmitter)
 // ============================================================================
 
-export type SmartHQClientEventType
-  = | 'authenticated'
-    | 'connected'
-    | 'disconnected'
-    | 'reconnecting'
-    | 'token_refreshed'
-    | 'error'
-    | 'service_update'
-    | 'device_event'
-    | 'alert'
-    | 'presence'
-    | 'command_outcome'
+export type SmartHQClientEventType =
+  | 'authenticated'
+  | 'connected'
+  | 'disconnected'
+  | 'reconnecting'
+  | 'token_refreshed'
+  | 'error'
+  | 'service_update'
+  | 'device_event'
+  | 'alert'
+  | 'presence'
+  | 'command_outcome'
 
 export interface ReconnectingEvent {
   attempt: number

@@ -348,8 +348,7 @@ export class SmartHQClient extends EventEmitter {
    */
   async getDevices(retryOn401 = true): Promise<DeviceListResponse> {
     try {
-      const response = await this.httpClient.get<DeviceListResponse>('/v2/device', { headers: await this.httpHeaders() },
-      )
+      const response = await this.httpClient.get<DeviceListResponse>('/v2/device', { headers: await this.httpHeaders() })
       // Cache devices
       for (const device of response.data.devices) {
         this.devices.set(device.deviceId, device)
@@ -1127,8 +1126,7 @@ export class SmartHQClient extends EventEmitter {
    */
   private async getWebSocketEndpoint(retryOn401 = true): Promise<WebsocketEndpoint> {
     try {
-      const response = await this.httpClient.get<WebsocketEndpoint>('/v2/websocket', { headers: await this.httpHeaders() },
-      )
+      const response = await this.httpClient.get<WebsocketEndpoint>('/v2/websocket', { headers: await this.httpHeaders() })
       return response.data
     } catch (error) {
       if (axios.isAxiosError(error)) {

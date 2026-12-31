@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file. This projec
 - docs: add a logo to the readme
 - chore(github): let Dependabot check for updates once a month, with small updates together
 - ci: check that the changelog lists each commit, like in the plugins
+- chore(deps): update the antfu eslint config to v11
 
 ## v1.2.5 (2026-12-29)
 
