@@ -49,7 +49,8 @@
     "test:watch": "vitest watch",
     "test-coverage": "npm run test -- --coverage",
     "docs": "typedoc",
-    "docs:lint": "typedoc --emit none --treatWarningsAsErrors"
+    "docs:lint": "typedoc --emit none --treatWarningsAsErrors",
+    "changelog:sync": "node .github/scripts/sync-changelog.mjs"
   },
   "dependencies": {
     "axios": "^1.23.0",
